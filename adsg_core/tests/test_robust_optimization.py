@@ -408,7 +408,7 @@ def test_problem_evaluates_in_parallel(parallel_processes):
 
 
 def test_problem_with_polynomial_chaos():
-    evaluator = BeamStochasticEvaluator(uq_method=PolynomialChaos(40, seed=42, degree=2))
+    evaluator = BeamStochasticEvaluator(uq_method=PolynomialChaos(n_evaluations=40, seed=42, degree=2))
     out = evaluator.get_problem().evaluate(np.array([[0, 2.]]), return_as_dictionary=True)
 
     assert np.all(np.isfinite(out['F']))
