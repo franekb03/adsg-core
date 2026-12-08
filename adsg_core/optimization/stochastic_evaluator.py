@@ -96,7 +96,7 @@ class DSGStochasticEvaluator(DSGEvaluator):
             g_s[i, :] = [value_map.get(constraint.node, math.nan) if constraint.node in metric_nodes else constraint.ref for constraint in self.constraints]
 
         # Apply UQ method to process the results and return StochasticResult for this DSG instance
-        outputs = self.uq_method.process_results(np.concatenate([f_s, g_s], axis=1), param_space = self.param_space)
+        outputs = self.uq_method.process_results(np.concatenate([f_s, g_s], axis=1), param_space = self.param_space, input_samples=stochastic_samples)
 
         metric_map = {}
 
